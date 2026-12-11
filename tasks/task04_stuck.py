@@ -27,4 +27,13 @@ TASK = {
         "Soylent @raj, Cyberdyne @sam?",
         "Contains no false facts (wrong amounts, stages or dates)?",
     ],
+    # v2: v1 items + message quality (from hand labels)
+    "judge_checklist_v2": [
+        "Mentions Wayne Enterprises, Massive Dynamic, Soylent Co and Cyberdyne Systems?",
+        "Does NOT mention Tyrell Corp, Oscorp, or any other deal as stuck?",
+        "Tags the correct owner for each deal: Wayne @dana, Massive Dynamic @mei, "
+        "Soylent @raj, Cyberdyne @sam?",
+        "Contains no false facts (wrong amounts, stages or dates)?",
+        "Is the message clean and ready for a team channel: no visible reasoning or working notes, no self-corrections, no internal ids or system details?",
+    ],
 }

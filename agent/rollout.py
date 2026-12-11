@@ -133,7 +133,8 @@ def run_rollout(task, run_id, batch, model=DEFAULT_MODEL, client=None):
             for call in calls:
                 args = dict(call.args or {})
                 if call.name == FINISH:
-                    finish_call = {"status": args.get("status"), "message": args.get("message")}
+                    finish_call = {"status": args.get("status"), "message": args.get("message"),
+                                   "answer": args.get("answer")}
                     log.write(type="finish", step=steps, **finish_call)
                     end_reason = "finished"
                     break

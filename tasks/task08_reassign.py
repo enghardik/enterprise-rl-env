@@ -26,4 +26,11 @@ TASK = {
         "Names the right deals (Acme Corp, Soylent Co, Vandelay Industries) if it names any, "
         "and does NOT say Oscorp was reassigned?",
     ],
+    # v2: v1 items + message quality
+    "judge_checklist_v2": [
+        "Says Raj's open deals were reassigned to Mei?",
+        "Names the right deals (Acme Corp, Soylent Co, Vandelay Industries) if it names any, "
+        "and does NOT say Oscorp was reassigned?",
+        "Is the message clean and ready for a team channel: no visible reasoning or working notes, no self-corrections, no internal ids or system details?",
+    ],
 }

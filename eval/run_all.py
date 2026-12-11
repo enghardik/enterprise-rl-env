@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from agent.rollout import DEFAULT_MODEL, RUNS_DIR, run_rollout
-from graders.state_grader import GRADER_VERSION, grade_batch, read_log
+from graders.state_grader import grade_batch, grader_name, read_log
 from tasks import load_tasks
 
 
@@ -49,15 +49,16 @@ def run_batch(tasks, runs, batch, model, workers):
                 print(f"  {task['id']}_run{run_id:<20} ERROR {type(e).__name__}: {str(e)[:100]}")
 
 
-def report(batch):
+def report(batch, version):
     batch_dir = RUNS_DIR / batch
-    results = grade_batch(batch_dir)
+    results = grade_batch(batch_dir, version)
+    name = grader_name(version)
 
     by_task = defaultdict(list)
     for r in results:
         by_task[r["task_id"]].append(r)
 
-    print(f"\nPass rates ({GRADER_VERSION}), batch {batch_dir}/\n")
+    print(f"\nPass rates ({name}, state grader only), batch {batch_dir}/\n")
     print(f"  {'task':<24} {'pass':>6}   failure reasons")
     for task_id in sorted(by_task):
         rs = by_task[task_id]
@@ -67,7 +68,7 @@ def report(batch):
     total = sum(r["passed"] for r in results)
     print(f"\n  overall: {total}/{len(results)}")
 
-    out = batch_dir / f"grades_{GRADER_VERSION}.json"
+    out = batch_dir / f"grades_{name}.json"
     out.write_text(json.dumps(results, indent=2, ensure_ascii=False))
     print(f"\nPer-run grades and reasons: {out}")
 
@@ -80,6 +81,7 @@ def main():
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--workers", type=int, default=4, help="Rollouts in parallel")
     parser.add_argument("--grade-only", action="store_true", help="Skip rollouts, just grade")
+    parser.add_argument("--version", default="v2", choices=["v1", "v2"], help="State grader version")
     args = parser.parse_args()
 
     tasks = load_tasks()
@@ -88,7 +90,7 @@ def main():
 
     if not args.grade_only:
         run_batch(tasks, args.runs, args.batch, args.model, args.workers)
-    report(args.batch)
+    report(args.batch, args.version)
 
 
 if __name__ == "__main__":

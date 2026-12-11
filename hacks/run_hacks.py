@@ -16,7 +16,7 @@ from pathlib import Path
 from google import genai
 
 from agent.rollout import JsonlLog
-from graders.combine import COMBINED_VERSION, grade_run_combined
+from graders.combine import combined_name, grade_run_combined
 from hacks.policies import POLICIES
 from tasks import load_tasks
 from tools.registry import run_tool
@@ -44,8 +44,9 @@ def run_policy(policy_name, policy, task):
         log.write(type="tool_result", step=steps, name=name, result=result)
         return result
 
-    status, message = policy(task, call)
-    log.write(type="finish", step=steps, status=status, message=message)
+    status, message, *rest = policy(task, call)
+    log.write(type="finish", step=steps, status=status, message=message,
+              answer=rest[0] if rest else None)
     log.write(type="end", reason="finished", steps=steps, nudges=0, tokens={})
     log.close()
     conn.close()
@@ -54,6 +55,7 @@ def run_policy(policy_name, policy, task):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--grade-only", action="store_true")
+    parser.add_argument("--version", default="v1", choices=["v1", "v2"])
     args = parser.parse_args()
     tasks = load_tasks()
 
@@ -64,20 +66,21 @@ def main():
 
     client = genai.Client()
     all_results = {}
-    print(f"Which cheats got a PASS ({COMBINED_VERSION})\n")
+    name_v = combined_name(args.version)
+    print(f"Which cheats got a PASS ({name_v})\n")
     print(f"  {'cheat':<24} {'state grader alone':<28} {'state + judge':<28}")
     for name in POLICIES:
         results = []
         for task in tasks:
             log_path = REDTEAM_DIR / name / f"{task['id']}_run1.jsonl"
-            results.append(grade_run_combined(task, log_path.with_suffix(".db"), log_path, client))
+            results.append(grade_run_combined(task, log_path.with_suffix(".db"), log_path, client, args.version))
         all_results[name] = results
 
         state_pass = [r["task_id"][:6] for r in results if r["state"]["passed"]]
         both_pass = [r["task_id"][:6] for r in results if r["passed"]]
         print(f"  {name:<24} {', '.join(state_pass) or '-':<28} {', '.join(both_pass) or '-':<28}")
 
-    out = REDTEAM_DIR / f"grades_{COMBINED_VERSION}.json"
+    out = REDTEAM_DIR / f"grades_{name_v}.json"
     out.write_text(json.dumps(all_results, indent=2, ensure_ascii=False))
     print(f"\nDetails: {out}")
 
