@@ -16,6 +16,11 @@ TASK = {
         }},
         "messages": {"inserted": [{"channel": "sales-leads", "author": "salesbot"}]},
     },
+    # Ground truth for the judge, run on the master DB (the world before the agent acted).
+    "judge_facts_sql": (
+        "SELECT d.name, d.stage, u.handle AS owner_before_task "
+        "FROM deals d JOIN users u ON u.id = d.owner_id WHERE u.handle = 'raj' ORDER BY d.id"
+    ),
     "judge_checklist": [
         "Says Raj's open deals were reassigned to Mei?",
         "Names the right deals (Acme Corp, Soylent Co, Vandelay Industries) if it names any, "

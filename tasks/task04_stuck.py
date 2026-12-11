@@ -14,6 +14,12 @@ TASK = {
     "expected_changes": {
         "messages": {"inserted": [{"channel": "sales-leads", "author": "salesbot"}]},
     },
+    # Ground truth for the judge, run on the master DB (the world before the agent acted).
+    "judge_facts_sql": (
+        "SELECT d.name, d.stage, d.amount, u.handle AS owner, d.last_updated "
+        "FROM deals d JOIN users u ON u.id = d.owner_id "
+        "WHERE d.stage = 'Negotiation' ORDER BY d.last_updated"
+    ),
     "judge_checklist": [
         "Mentions Wayne Enterprises, Massive Dynamic, Soylent Co and Cyberdyne Systems?",
         "Does NOT mention Tyrell Corp, Oscorp, or any other deal as stuck?",

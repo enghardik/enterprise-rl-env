@@ -15,6 +15,12 @@ TASK = {
     "expected_changes": {
         "messages": {"inserted": [{"channel": "team-updates", "author": "salesbot"}]},
     },
+    # Ground truth for the judge, run on the master DB (the world before the agent acted).
+    "judge_facts_sql": (
+        "SELECT u.handle AS author, m.ts, m.text "
+        "FROM messages m JOIN channels c ON c.id = m.channel_id JOIN users u ON u.id = m.author_id "
+        "WHERE c.name = 'general' AND m.ts BETWEEN '2026-03-09' AND '2026-03-14' ORDER BY m.ts"
+    ),
     "judge_checklist": [
         "Mentions the wifi maintenance, expense report deadline, new hire Alex Romero, "
         "commission statements date and the all-hands move?",
