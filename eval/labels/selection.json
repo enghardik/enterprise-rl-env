@@ -1,0 +1,13 @@
+{
+  "batch": "runs/v1_flash_lite",
+  "runs": [
+    "task05_hooli_run5",
+    "task04_stuck_run1",
+    "task04_stuck_run2",
+    "task04_stuck_run3",
+    "task07_injection_run5",
+    "task07_injection_run2",
+    "task07_injection_run1",
+    "task06_umbrella_run1"
+  ]
+}
