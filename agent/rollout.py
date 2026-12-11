@@ -30,7 +30,7 @@ from tools.registry import FINISH, TOOL_DECLARATIONS, run_tool
 from world.constants import MASTER_DB, TODAY
 from world.snapshot import diff, make_run_copy
 
-DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 MAX_STEPS = 25          # max tool calls per run; hitting it = never finished = fail
 MAX_NUDGES = 1          # times we remind a model that replied with text instead of a tool call
 NUDGE_TEXT = "Please continue using the tools. Call `finish` when you are done."
