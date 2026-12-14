@@ -4,7 +4,7 @@ A small **RL environment** (a mock company with Slack + a CRM), an LLM agent run
 two **graders** that score the agent's work, and a **red-team study** of how those graders
 can be fooled and how to harden them.
 
-> Full story, findings and interview notes: [docs/WRITEUP.md](docs/WRITEUP.md)
+> Full story, findings and the mental model in short: [docs/WRITEUP.md](docs/WRITEUP.md)
 
 ---
 

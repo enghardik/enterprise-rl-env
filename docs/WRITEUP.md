@@ -1,7 +1,7 @@
 # Write-up: building an RL environment and red-teaming its graders
 
-The README gives the mental model. This document is the story: what happened, in order,
-what each finding means, and what I'd say about it in an interview.
+The README gives the overview. This document is the story: what happened, in order,
+and what each finding means.
 
 ---
 
@@ -153,20 +153,21 @@ asked; more lenient on task 5). Label agreement 5/8 → 8/8. Cheats passing 3 �
 9. **Trap balance matters**: "always refuse" scores the trap share; too many traps teach
    over-refusal, too few teach guessing.
 
-## 5. Interview talking points
+## 5. The mental model in four sentences
 
-1. *"I built a small enterprise environment (CRM + Slack) and ran a Gemini agent through
-   it."* Deliberate traps, fixed clock, per-run DB copies, exact-match state grading, a
-   checklist LLM judge grounded in DB facts.
-2. *"My first graders were hackable in specific ways."* The state grader passed a one-word
-   message; scripted cheats passed the already-done task by doing nothing and the question
-   task by listing every number. Chaos-testing mindset: write the attacker before trusting
-   the defence.
-3. *"I validated the graders against my own labels."* 2/8 (state only) → 5/8 (+ judge) →
-   8/8 (v2, partly circular), and the disagreements pointed to the exact rubric fixes.
-4. *"A grader fix changed agent behaviour on a different task."* Found in a fresh batch,
-   proved with an alternating A/B run (0/5 vs 5/5), explained from the logs (stopped calling
-   `get_deal`), reduced to 2/10 by rewording one tool description.
+1. **An RL environment is a world, tools, tasks and graders**; here a CRM + Slack in SQLite,
+   with deliberate traps, a fixed clock, a private DB copy per run, exact-match state grading,
+   and a checklist LLM judge grounded in DB facts.
+2. **Graders are attack surfaces.** The state grader passed a one-word message; scripted
+   cheats passed the already-done task by doing nothing and the question task by listing
+   every number. Write the attacker before trusting the defence.
+3. **Graders need validating against human judgement.** Agreement went 2/8 (state only) →
+   5/8 (+ judge) → 8/8 (v2, partly circular), and each disagreement pointed to a specific
+   rubric fix.
+4. **Changing the environment changes the agent.** A grader fix (the `answer` field) made
+   the agent stop checking before acting on a different task: found in a fresh batch, proved
+   with an alternating A/B run (0/5 vs 5/5), explained from the logs, reduced to 2/10 by
+   rewording one tool description.
 
 ## 6. What I'd do with more time
 
