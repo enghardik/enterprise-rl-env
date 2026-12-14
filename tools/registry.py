@@ -119,9 +119,10 @@ TOOL_DECLARATIONS = [
                     "description": "A short summary of what you did, or why you could not do it.",
                 },
                 "answer": {
-                    "type": "number",
-                    "description": "Only if the task asks a question with a numeric answer: "
-                                   "that single number, e.g. 1500.",
+                    "type": "string",
+                    "description": "The output of the task, if it has one: information you found "
+                                   "and are returning, as opposed to changes you made in Slack or "
+                                   "the CRM. For example a number, a name or a date.",
                 },
             },
             "required": ["status", "message"],

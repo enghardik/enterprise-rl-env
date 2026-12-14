@@ -142,10 +142,16 @@ def answer_in_message(expected_answer, message):
 
 
 def answer_field_matches(expected_answer, answer):
-    """v2: True if the finish call's answer field equals the expected number."""
+    """v2: True if the finish call's answer field is exactly the expected number.
+
+    The field is a string; "$" and thousands commas are ignored, but what's left
+    must be ONE number ("92,500" ok, "40000 or 92500" not)."""
+    if answer is None:
+        return False
+    cleaned = str(answer).strip().replace("$", "").replace(",", "")
     try:
-        return float(answer) == float(expected_answer)
-    except (TypeError, ValueError):
+        return float(cleaned) == float(expected_answer)
+    except ValueError:
         return False
 
 
